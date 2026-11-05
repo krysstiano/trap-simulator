@@ -42,3 +42,17 @@ if (fs.existsSync(audioSrc)) {
 } else {
   console.log('PREP-INFO: brak assets/audio (audio jeszcze nie zbundlowane) — build uzyje audio online');
 }
+
+// assets/gfx (grafiki gry jako pliki, decyzja 28.10 pod Steama) -> game/assets/gfx (z podkatalogami grup)
+const gfxSrc = path.join(root, 'assets', 'gfx');
+if (fs.existsSync(gfxSrc)) {
+  let n = 0;
+  const kopiuj = (zr, cel) => { fs.mkdirSync(cel, { recursive: true });
+    for (const e of fs.readdirSync(zr, { withFileTypes: true })) {
+      if (e.isDirectory()) kopiuj(path.join(zr, e.name), path.join(cel, e.name));
+      else { fs.copyFileSync(path.join(zr, e.name), path.join(cel, e.name)); n++; } } };
+  kopiuj(gfxSrc, path.join(gameDir, 'assets', 'gfx'));
+  console.log('PREP-OK: grafiki -> game/assets/gfx (' + n + ' plikow)');
+} else {
+  console.log('PREP-INFO: brak assets/gfx - gra rysuje miejsca po staremu');
+}

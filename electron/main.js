@@ -112,7 +112,8 @@ function createWindow() {
         bodyLen: (document.body ? document.body.innerHTML.length : 0),
         hasUpdater: !!(window.electronUpdater && window.electronUpdater.isElectron),
         uwBound: !!window._uwUpdateBound,
-        hasRender: typeof window._uwRenderUpdate === 'function'
+        hasRender: typeof window._uwRenderUpdate === 'function',
+        gfx: Object.keys(window._gfxCoastImg || {}).length + '/' + Object.keys(window._GFX_COAST_DANE || {}).filter(function(k){ return !(window._GFX_COAST_DANE[k].g) || window._GFX_COAST_DANE[k].g === 'coast'; }).length   /* grafiki z assets/gfx wczytane */
       }))()`);
       console.log('POC-PROBE: ' + JSON.stringify(probe));
 

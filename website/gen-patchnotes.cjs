@@ -181,6 +181,8 @@ try {
 
   for (const f of extra) fs.writeFileSync(path.join(playDir, f.name), f.body);
   fs.writeFileSync(path.join(playDir, 'index.html'), demo);
+  /* grafiki gry jako pliki (assets/gfx, decyzja 28.10) - kopia do play/assets/gfx; kazdy plik ponizej limitu Cloudflare */
+  { const zr = path.join(__dirname, '..', 'assets', 'gfx'); if (fs.existsSync(zr)) { let n = 0; const kopiuj = (a, b) => { fs.mkdirSync(b, { recursive: true }); for (const e of fs.readdirSync(a, { withFileTypes: true })) { if (e.isDirectory()) kopiuj(path.join(a, e.name), path.join(b, e.name)); else { fs.copyFileSync(path.join(a, e.name), path.join(b, e.name)); n++; } } }; kopiuj(zr, path.join(playDir, 'assets', 'gfx')); console.log('web-demo: grafiki ' + n + ' plikow -> play/assets/gfx'); } }
   console.log('web-demo zapisany: website/play/index.html (' + (demo.length / 1048576).toFixed(1) + ' MB)' +
     (extra.length ? ' + slowniki osobno: ' + extra.map(f => f.name + ' ' + (Buffer.byteLength(f.body) / 1048576).toFixed(1) + ' MB').join(', ') : ''));
 } catch (e) {
