@@ -129,7 +129,7 @@
     'zgłoszone przez ': 'reported by ',
     /* etykiety typow zmian */
     'Poprawka': 'Fix', 'Krytyczne': 'Critical', 'Nowość': 'New', 'Dodane': 'Added',
-    'Balans': 'Balance', 'Treść': 'Content', 'UX': 'UX', 'Wizualne': 'Visual', 'Szlif': 'Polish',
+    'Balans': 'Balance', 'Treść': 'Content', 'UX': 'UX', 'Interfejs': 'Interface', 'Wizualne': 'Visual', 'Szlif': 'Polish',
     'System': 'System', 'Pod maską': 'Under the hood', 'Optymalizacja': 'Optimisation',
     'Rozgrywka': 'Gameplay', 'Zmiana': 'Change', 'Audyt': 'Audit', 'Info': 'Info',
 

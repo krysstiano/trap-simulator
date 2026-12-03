@@ -45,7 +45,7 @@
     feature: 'Nowość', 'new': 'Nowość', add: 'Dodane',
     balance: 'Balans', balans: 'Balans', rebalance: 'Balans',
     content: 'Treść',
-    ux: 'UX', visual: 'Wizualne', polish: 'Szlif',
+    ux: 'UX', ui: 'Interfejs', visual: 'Wizualne', polish: 'Szlif',
     system: 'System', refactor: 'Pod maską', optimization: 'Optymalizacja',
     gameplay: 'Rozgrywka', change: 'Zmiana', audit: 'Audyt', info: 'Info'
   };
@@ -135,10 +135,11 @@
 
   /* ---------- filtrowanie ---------- */
   function entryMatches(entry) {
-    // filtr po typie: wpis pasuje, jeśli jakikolwiek item ma ten typ
+    // filtr po rodzaju zmiany: wpis pasuje, jeśli jakikolwiek item ma typ o tej nazwie
+    // (jedna nazwa obejmuje kilka typów z danych, np. „Poprawka” = fix i bugfix)
     if (activeFilter) {
       var has = (entry.items || []).some(function (it) {
-        return it && String(it.t || '').toLowerCase() === activeFilter;
+        return it && labelFor(it.t) === activeFilter;
       });
       if (!has) return false;
     }
@@ -179,22 +180,31 @@
   function updateMeta() {
     var total = ALL.length;
     var f = FILTERED.length;
+    // napis z liczbami skladany w calosci w jezyku strony - slownik strony tlumaczy cale napisy,
+    // a sklejony „Wyświetlono 15 z 1495 aktualizacji.” nie pasowal do zadnego klucza i zostawal po polsku
+    var en = window.siteLang === 'en';
     if (activeFilter || query) {
-      metaEl.textContent = 'Wyświetlono ' + Math.min(shown, f) + ' z ' + f +
-        ' pasujących wpisów (na ' + total + ' łącznie).';
+      metaEl.textContent = en
+        ? 'Showing ' + Math.min(shown, f) + ' of ' + f + ' matching entries (out of ' + total + ' total).'
+        : 'Wyświetlono ' + Math.min(shown, f) + ' z ' + f + ' pasujących wpisów (na ' + total + ' łącznie).';
     } else {
-      metaEl.textContent = 'Wyświetlono ' + Math.min(shown, f) + ' z ' + total + ' aktualizacji.';
+      metaEl.textContent = en
+        ? 'Showing ' + Math.min(shown, f) + ' of ' + total + ' updates.'
+        : 'Wyświetlono ' + Math.min(shown, f) + ' z ' + total + ' aktualizacji.';
     }
   }
 
   /* ---------- chipy filtrów ---------- */
   function buildFilters() {
-    // policz typy występujące w danych, posortuj po częstości
+    // przy ponownym wczytaniu listy (zmiana jezyka) chipy budujemy od nowa - wczesniej doklejaly sie drugi raz
+    while (filtersEl.firstChild) filtersEl.removeChild(filtersEl.firstChild);
+    // policz rodzaje zmian (nazwy z TYPE_LABELS) w danych, posortuj po częstości - jeden chip na nazwę,
+    // a nie na surowy typ (fix i bugfix to jedna „Poprawka”, feature i new jedna „Nowość”)
     var counts = {};
     ALL.forEach(function (e) {
       (e.items || []).forEach(function (it) {
         if (it && it.t) {
-          var k = String(it.t).toLowerCase();
+          var k = labelFor(it.t);
           counts[k] = (counts[k] || 0) + 1;
         }
       });
@@ -220,11 +230,11 @@
     }
 
     var allChip = makeChip('', 'Wszystkie');
-    allChip.setAttribute('aria-pressed', 'true');
+    allChip.setAttribute('aria-pressed', activeFilter === '' ? 'true' : 'false');
     filtersEl.appendChild(allChip);
 
     types.forEach(function (t) {
-      filtersEl.appendChild(makeChip(t, labelFor(t)));
+      filtersEl.appendChild(makeChip(t, t));
     });
   }
 
