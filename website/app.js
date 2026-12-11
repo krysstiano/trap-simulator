@@ -92,9 +92,12 @@
     if (entry.reporter) {
       var rep = document.createElement('span');
       rep.className = 'pn-reporter';
+      /* Zgloszenie #8c (2026-10-02): podpis z imieniem nie ma klucza w slowniku i18n-site.js,
+         wiec jezyk wybieramy tutaj (przy zmianie jezyka lista renderuje sie od nowa). */
+      var _repEn = !!(window.siteIsEn && window.siteIsEn());
       rep.textContent = BETA_TESTERS[entry.reporter]
-        ? 'zgłoszone przez beta-testera'
-        : ('zgłoszone przez ' + entry.reporter);
+        ? (_repEn ? 'reported by a beta tester' : 'zgłoszone przez beta-testera')
+        : ((_repEn ? 'reported by ' : 'zgłoszone przez ') + entry.reporter);
       head.appendChild(rep);
     }
 
@@ -177,6 +180,8 @@
     moreBtn.hidden = shown >= FILTERED.length;
   }
 
+  /* Zgloszenie #8c (2026-10-02): licznik sklejany z liczb nie ma klucza w slowniku i18n-site.js, wiec po
+     przelaczeniu strony na EN zostawal po polsku. Zdanie budujemy od razu w jezyku strony. */
   function updateMeta() {
     var total = ALL.length;
     var f = FILTERED.length;
@@ -229,6 +234,9 @@
       return b;
     }
 
+    /* Zgloszenie #8c (2026-10-02): zmiana jezyka wczytuje historie od nowa (sitelangchange), a chipy
+       byly dokladane do starych - po kazdym przelaczeniu dwa razy wiecej. Budujemy od zera. */
+    filtersEl.innerHTML = '';
     var allChip = makeChip('', 'Wszystkie');
     allChip.setAttribute('aria-pressed', activeFilter === '' ? 'true' : 'false');
     filtersEl.appendChild(allChip);
@@ -261,7 +269,8 @@
   }
 
   /* ---------- start ---------- */
-  moreBtn.addEventListener('click', renderNextPage);
+  /* Zgloszenie #8c (2026-10-02): licznik rosnie razem z lista (po "Pokaz wiecej" stal na 15). */
+  moreBtn.addEventListener('click', function () { renderNextPage(); updateMeta(); });
 
   /* PDF v2.3.140 U6: po przelaczeniu strony na angielski historia aktualizacji tez ma byc
      po angielsku - plik z tlumaczeniami powstaje przy generowaniu strony z tego samego

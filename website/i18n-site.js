@@ -20,7 +20,7 @@
     'Co nowego': 'What’s new',
     'FAQ': 'FAQ',
     '⬇ Pobierz': '⬇ Download',
-    'Windows · macOS · Linux': 'Windows · macOS · Linux',
+    'Windows · przeglądarka': 'Windows · browser',   /* zgloszenie #8a: wydanie ma tylko instalator Windows */
     'TRAP SIMULATOR - start': 'TRAP SIMULATOR - home',
     'Nawigacja główna': 'Main navigation',
 
@@ -166,6 +166,7 @@
       'and pays out no money prizes - the in-game currency has no real value.',
     '⬇ Pobierz grę (Windows)': '⬇ Download the game (Windows)',
     'Polityka prywatności i regulamin': 'Privacy policy and terms',
+    'Kontakt:': 'Contact:',   /* zgloszenie #1: adres support@ w stopce */
     'TRAP SIMULATOR. Wszelkie prawa zastrzeżone.': 'TRAP SIMULATOR. All rights reserved.',
 
     /* ── tytul strony ── */

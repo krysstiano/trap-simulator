@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Zgloszenie #6 (2026-10-02): strona bledu 404. Cloudflare Pages bez tego pliku dziala jak SPA i pod
+     kazdym zlym adresem (/favicon.ico, /privacy, /pl/, literowki) oddaje landing z kodem 200.
+     Z tym plikiem Pages oddaje go z kodem 404 (najblizszy 404.html w gore drzewa, wiec tez dla /play/...).
+     Plik idzie pod KAZDYM zlym adresem (/a/b/c), dlatego wszystko jest w srodku albo pod adresem
+     bezwzglednym (/, /play/, /favicon.ico) - zadnych styles.css ani app.js wzglednie.
+     Sedzia: node audit_strona_drobne.mjs -->
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>404 - Nie ma takiej strony | TRAP SIMULATOR</title>
+<meta name="theme-color" content="#0a0e1a">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1f'/%3E%3Cpath d='M32 13 L53 51 L11 51 Z' fill='%23f1c40f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Te same kolory i kroje co styles.css strony (ciemny neon), w skrocie. */
+  :root{
+    --bg-0:#0a0e1a; --bg-1:#121829; --text:#eef1f8; --text-dim:#a6b1cd; --text-faint:#727e9e;
+    --gold:#f1c40f; --magenta:#e91e8c; --violet:#9b59b6; --blue:#7ec8e3; --border:rgba(120,140,200,.16);
+    --font-display:'Anton','Bebas Neue','Arial Narrow',Impact,system-ui,sans-serif;
+    --font-display-alt:'Bebas Neue','Arial Narrow',Impact,system-ui,sans-serif;
+    --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    font-family:var(--font-body); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(900px 520px at 50% 0%, rgba(241,196,15,.10), transparent 70%),
+      radial-gradient(1200px 700px at 80% -8%, rgba(155,89,182,.12), transparent 60%),
+      linear-gradient(180deg, var(--bg-0) 0%, #0d1322 45%, var(--bg-1) 100%);
+  }
+  a{color:var(--blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .nav{padding:.8rem 1.1rem;border-bottom:1px solid rgba(120,140,200,.10);background:rgba(8,12,22,.62);}
+  .brand{display:inline-flex;align-items:center;gap:.55rem;color:var(--text);font-weight:800;}
+  .brand:hover{text-decoration:none;}
+  .brand-mark{color:var(--gold);filter:drop-shadow(0 0 8px rgba(241,196,15,.6));}
+  .brand-name{font-family:var(--font-display-alt);letter-spacing:1.8px;font-size:1.4rem;}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:3rem 1.1rem 4rem;text-align:center;}
+  .box{max-width:640px;}
+  .kod{
+    font-family:var(--font-display);font-weight:400;font-size:clamp(5.5rem, 30vw, 11rem);line-height:.9;
+    letter-spacing:4px;margin:0 0 .6rem;
+    background:linear-gradient(135deg,#ffffff 0%, var(--gold) 38%, var(--magenta) 72%, var(--violet) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 30px rgba(241,196,15,.22)) drop-shadow(0 0 50px rgba(233,30,140,.18));
+  }
+  h1{font-size:clamp(1.5rem, 5vw, 2.1rem);font-weight:800;margin:0 0 .5rem;}
+  .en-tytul{font-size:clamp(1.1rem, 3.6vw, 1.35rem);font-weight:700;color:var(--text-dim);margin:0 0 1.2rem;}
+  p{color:#c9d2e6;margin:0 0 .5rem;}
+  p.en{color:var(--text-dim);font-size:.95rem;}
+  .cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.8rem 0 0;}
+  .btn{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;font-weight:800;font-size:1rem;line-height:1.2;
+    padding:.95rem 1.4rem;border-radius:13px;border:1px solid transparent;color:#fff;
+    transition:transform .18s ease, box-shadow .3s ease, filter .25s;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-3px);}
+  .btn small{font-weight:600;font-size:.8rem;opacity:.85;}
+  .btn-primary{background:linear-gradient(135deg,#2ec26b,#1e8e4f);box-shadow:0 8px 26px rgba(39,174,96,.35), inset 0 0 0 1px rgba(255,255,255,.10);}
+  .btn-play{background:linear-gradient(135deg,#8e44ad,#c0392b);box-shadow:0 8px 26px rgba(142,68,173,.38), inset 0 0 0 1px rgba(255,255,255,.10);}
+  footer{padding:1.4rem 1.1rem;text-align:center;color:var(--text-faint);font-size:.82rem;border-top:1px solid rgba(120,140,200,.10);}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none;}.btn:hover{transform:none;}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="TRAP SIMULATOR - strona główna">
+    <span class="brand-mark" aria-hidden="true">▲</span>
+    <span class="brand-name">TRAP SIMULATOR</span>
+  </a>
+</header>
+
+<main>
+  <div class="box">
+    <p class="kod" aria-hidden="true">404</p>
+    <h1>Nie ma takiej strony</h1>
+    <p class="en-tytul" lang="en">Page not found</p>
+    <p>Adres jest błędny albo ta strona już nie istnieje. Wróć na stronę główną albo zagraj od razu w przeglądarce.</p>
+    <p class="en" lang="en">The address is wrong or this page no longer exists. Go back to the home page or play right away in your browser.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/"><span>Strona główna</span><small lang="en">Home</small></a>
+      <a class="btn btn-play" href="/play/"><span><span aria-hidden="true">▶</span> Zagraj w przeglądarce</span><small lang="en">Play in your browser</small></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © TRAP SIMULATOR · <a href="/prywatnosc.html">Polityka prywatności <span lang="en">· Privacy policy</span></a>
+</footer>
+
+</body>
+</html>
